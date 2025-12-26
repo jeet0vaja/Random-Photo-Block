@@ -1,0 +1,100 @@
+/* Block wrapper */
+.wp-block-create-block-polaroi-generator {
+    padding: 40px 20px;
+}
+
+/* Gallery container */
+.polaroi-generator {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Polaroid card */
+.polaroi-generator .polaroid {
+    background: #fff;
+    padding: 12px 12px 28px;
+    border-radius: 6px;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: rotate(var(--rotate, -2deg));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Random rotation effect */
+.polaroi-generator .polaroid:nth-child(odd) {
+    --rotate: -3deg;
+}
+.polaroi-generator .polaroid:nth-child(even) {
+    --rotate: 3deg;
+}
+
+/* Hover effect */
+.polaroi-generator .polaroid:hover {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow:
+        0 20px 30px rgba(0, 0, 0, 0.25),
+        0 10px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Image styling */
+.polaroi-generator img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Editor-only tweak (optional) */
+.editor-styles-wrapper .polaroi-generator {
+    padding-bottom: 20px;
+}
+
+/* Polaroid wrapper */
+.polaroid {
+	position: relative;
+}
+
+/* Image states */
+.polaroid img {
+	opacity: 0;
+	transform: scale(0.96);
+	transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.polaroid img.polaroid-img-loaded {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* Spinner */
+.polaroid-spinner {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 28px;
+	height: 28px;
+	border: 3px solid rgba(0, 0, 0, 0.15);
+	border-top-color: #000;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	animation: spin 0.8s linear infinite;
+	z-index: 2;
+	background: transparent;
+}
+
+/* Spinner fade-out */
+.polaroid-spinner.fade-out {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+/* Spinner animation */
+@keyframes spin {
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
+}
